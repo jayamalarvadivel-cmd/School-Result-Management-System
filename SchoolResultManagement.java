@@ -1,11 +1,13 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class SchoolResultManagement {
+
+    static ArrayList<Student> students = new ArrayList<>();
 
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-
         int choice;
 
         do {
@@ -26,7 +28,7 @@ public class SchoolResultManagement {
             switch (choice) {
 
                 case 1:
-                    System.out.println("Add Student Selected");
+                    addStudent(sc);
                     break;
 
                 case 2:
@@ -54,11 +56,28 @@ public class SchoolResultManagement {
                     break;
 
                 default:
-                    System.out.println("Invalid Choice! Try Again.");
+                    System.out.println("Invalid Choice!");
             }
 
         } while (choice != 7);
 
         sc.close();
+    }
+
+    static void addStudent(Scanner sc) {
+
+        System.out.print("Enter Roll Number: ");
+        int roll = sc.nextInt();
+
+        sc.nextLine();
+
+        System.out.print("Enter Student Name: ");
+        String name = sc.nextLine();
+
+        Student student = new Student(roll, name, 0, 0, 0, 0, 0);
+
+        students.add(student);
+
+        System.out.println("Student Added Successfully!");
     }
 }
