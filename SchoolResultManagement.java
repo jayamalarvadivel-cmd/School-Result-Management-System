@@ -31,8 +31,8 @@ public class SchoolResultManagement {
                     addStudent(sc);
                     break;
 
-                case 2:
-                    System.out.println("View Students Selected");
+               case 2:
+                    viewStudents();
                     break;
 
                 case 3:
@@ -64,20 +64,19 @@ public class SchoolResultManagement {
         sc.close();
     }
 
-    static void addStudent(Scanner sc) {
+   static void viewStudents() {
 
-        System.out.print("Enter Roll Number: ");
-        int roll = sc.nextInt();
+    if (students.isEmpty()) {
+        System.out.println("No Students Found!");
+        return;
+    }
 
-        sc.nextLine();
+    System.out.println("\n========== STUDENT DETAILS ==========");
 
-        System.out.print("Enter Student Name: ");
-        String name = sc.nextLine();
+    for (Student s : students) {
 
-        Student student = new Student(roll, name, 0, 0, 0, 0, 0);
-
-        students.add(student);
-
-        System.out.println("Student Added Successfully!");
+        System.out.println("Roll Number: " + s.rollNumber);
+        System.out.println("Student Name: " + s.name);
+        System.out.println("------------------------------------");
     }
 }
