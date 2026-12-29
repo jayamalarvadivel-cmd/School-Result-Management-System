@@ -1,4 +1,9 @@
-public class Student {
+```java
+import java.io.Serializable;
+
+public class Student implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     int rollNumber;
     String name;
@@ -46,4 +51,14 @@ public class Student {
         else
             return "F";
     }
+
+    public boolean isPassed() {
+
+        return tamil >= 35 &&
+               english >= 35 &&
+               maths >= 35 &&
+               science >= 35 &&
+               social >= 35;
+    }
 }
+```
