@@ -1,12 +1,64 @@
+import java.util.Scanner;
+
 public class SchoolResultManagement {
 
     public static void main(String[] args) {
 
-        System.out.println("================================");
-        System.out.println(" SCHOOL RESULT MANAGEMENT SYSTEM");
-        System.out.println("================================");
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("Welcome to School Result Management System!");
+        int choice;
 
+        do {
+            System.out.println("\n================================");
+            System.out.println(" SCHOOL RESULT MANAGEMENT SYSTEM");
+            System.out.println("================================");
+            System.out.println("1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Enter Student Marks");
+            System.out.println("4. Calculate Results");
+            System.out.println("5. Search Student");
+            System.out.println("6. Display Report Card");
+            System.out.println("7. Exit");
+
+            System.out.print("\nEnter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.println("Add Student Selected");
+                    break;
+
+                case 2:
+                    System.out.println("View Students Selected");
+                    break;
+
+                case 3:
+                    System.out.println("Enter Student Marks Selected");
+                    break;
+
+                case 4:
+                    System.out.println("Calculate Results Selected");
+                    break;
+
+                case 5:
+                    System.out.println("Search Student Selected");
+                    break;
+
+                case 6:
+                    System.out.println("Display Report Card Selected");
+                    break;
+
+                case 7:
+                    System.out.println("Thank you for using our system!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice! Try Again.");
+            }
+
+        } while (choice != 7);
+
+        sc.close();
     }
 }
